@@ -16,9 +16,7 @@
 
 👉 **[사용해보기 (Live Demo)](https://onetool-alpha.vercel.app/)**
 
-<p align="center">
-  <img src="docs/demo.gif" alt="OneTool Lab 라이브 데모 — 도구 탐색, 국밥 화폐 계산기, 외계어 번역기 복사" width="800">
-</p>
+https://github.com/user-attachments/assets/08d58257-1a39-4e66-a6f0-56e5099e099a
 
 <p align="center"><sub>실제 배포 화면 — 도구 목록 → 국밥 화폐 계산기 → 외계어 번역기 복사까지 — 약 28초</sub></p>
 
