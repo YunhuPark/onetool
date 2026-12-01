@@ -17,7 +17,7 @@
 👉 **[사용해보기 (Live Demo)](https://onetool-alpha.vercel.app/)**
 
 <p align="center">
-  <img src="docs/demo.gif" alt="OneTool Lab 라이브 데모 — 도구 선택 후 국밥 화폐 계산기·할인율 계산기 실행" width="800">
+  <img src="docs/demo.gif" alt="OneTool Lab 라이브 데모 — 도구 탐색, 국밥 화폐 계산기, 외계어 번역기 복사" width="800">
 </p>
 
 <p align="center"><sub>실제 배포 화면 — 목록에서 도구 선택 → 국밥 화폐 계산기 → 할인율 계산기로 이동</sub></p>
