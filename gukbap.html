@@ -419,6 +419,16 @@
             renderResults();
         }
 
+        // 사용자가 입력했거나 로컬스토리지에서 읽어 온 값이라도 HTML이 아니라 글자로만 보이게 한다.
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function renderResults() {
             if (currentAmount === 0) {
                 resultListEl.innerHTML = `<div style="text-align:center; padding: 40px 20px; color: var(--sub); font-size: 14px;">금액을 입력하시면<br>재미있는 결과가 나옵니다!</div>`;
@@ -433,14 +443,14 @@
 
                 html += `
                     <div class="result-item">
-                        <div class="item-icon">${item.icon}</div>
+                        <div class="item-icon">${escapeHtml(item.icon)}</div>
                         <div class="item-info">
-                            <div class="item-name">${item.name}</div>
-                            <div class="item-desc">${item.desc}</div>
+                            <div class="item-name">${escapeHtml(item.name)}</div>
+                            <div class="item-desc">${escapeHtml(item.desc)}</div>
                         </div>
                         <div class="item-value">
-                            <span class="item-count ${item.color || ''}">${displayCount.toLocaleString()}</span>
-                            <span class="item-unit">${item.unit}</span>
+                            <span class="item-count ${escapeHtml(item.color || '')}">${displayCount.toLocaleString()}</span>
+                            <span class="item-unit">${escapeHtml(item.unit)}</span>
                         </div>
                     </div>
                 `;
