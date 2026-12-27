@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>할인율 계산기</title>
     <style>
         :root {
@@ -11,6 +11,7 @@
             --card: #1e1e1e;
             --text: #ffffff;
             --accent: #0095f6;
+            --accent-strong: #0074c2;
             --gray: #888;
             --save: #4caf50;
         }
@@ -68,7 +69,7 @@
         }
 
         .chip.active-mode {
-            background: var(--accent);
+            background: var(--accent-strong);
         }
 
         .result-box {
@@ -162,7 +163,7 @@
         }
 
         .preset-btn:active {
-            background: var(--accent);
+            background: var(--accent-strong);
         }
 
         /* 뒤로가기 버튼 스타일 */

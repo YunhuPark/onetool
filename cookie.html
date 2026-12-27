@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>두쫀쿠 오픈런 생존 테스트 | OneTool</title>
     <style>
         /* OneTool 다크모드 테마 적용 */
@@ -13,6 +13,7 @@
             --text: #ffffff;
             --sub: #a0a0a0;
             --accent: #ff6b6b;
+            --accent-strong: #c92a2a;
             --border: #333;
         }
 
@@ -125,7 +126,7 @@
 
         .answer-btn:hover,
         .answer-btn:active {
-            background-color: var(--accent);
+            background-color: var(--accent-strong);
             border-color: var(--accent);
             color: white;
             font-weight: bold;
@@ -160,7 +161,7 @@
 
         /* 버튼 스타일 */
         .action-btn {
-            background-color: var(--accent);
+            background-color: var(--accent-strong);
             color: white;
             border: none;
             padding: 16px;
@@ -238,7 +239,7 @@
             </div>
 
             <button class="action-btn" onclick="downloadResult()"
-                style="background-color: #0095f6; margin-top: 10px;">📸 이 결과 스샷 저장하기</button>
+                style="background-color: #0074c2; margin-top: 10px;">📸 이 결과 스샷 저장하기</button>
             <button class="action-btn" onclick="location.reload()">다시 하기</button>
             <button class="action-btn home-btn" onclick="location.href='index.html'">다른 도구 더보기</button>
         </div>
