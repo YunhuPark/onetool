@@ -207,11 +207,11 @@
         <div class="input-wrapper">
             <div class="input-group" style="flex: 2;">
                 <label id="priceLabel">원래 가격</label>
-                <input type="number" id="price" placeholder="0" inputmode="numeric">
+                <input type="number" id="price" placeholder="0" inputmode="numeric" min="0" step="1">
             </div>
             <div class="input-group" id="rateGroup" style="flex: 1;">
                 <label>할인율 (%)</label>
-                <input type="number" id="rate" placeholder="0" inputmode="numeric">
+                <input type="number" id="rate" placeholder="0" inputmode="decimal" min="0" max="100" step="any">
             </div>
         </div>
 
@@ -256,16 +256,39 @@
             calculate();
         }
 
+        function discountedPrice(price, rate) {
+            // Convert the finite decimal rate to a rational number before flooring won.
+            const [mantissa, exponent = '0'] = String(rate).split('e');
+            const [whole, fraction = ''] = mantissa.split('.');
+            const scale = fraction.length - Number(exponent);
+            const numerator = BigInt(whole + fraction) * 10n ** BigInt(Math.max(0, -scale));
+            const denominator = 100n * 10n ** BigInt(Math.max(0, scale));
+            return Number(BigInt(price) * (denominator - numerator) / denominator);
+        }
+
         function calculate() {
-            const price = parseFloat(priceInput.value) || 0;
+            const price = Number(priceInput.value);
+            const rate = Number(rateInput.value);
+            const priceInvalid = priceInput.validity.badInput || !Number.isSafeInteger(price) || price < 0;
+            const rateInvalid = currentMode === 'normal' &&
+                (rateInput.validity.badInput || !Number.isFinite(rate) || rate < 0 || rate > 100);
+            priceInput.setAttribute('aria-invalid', String(priceInvalid));
+            rateInput.setAttribute('aria-invalid', String(rateInvalid));
+            if (priceInvalid || rateInvalid) {
+                finalEl.textContent = '—';
+                savedEl.innerText = priceInvalid ? '가격은 0 이상의 정수로 입력해 주세요.' : '할인율은 0~100%로 입력해 주세요.';
+                savedEl.style.background = 'rgba(220, 38, 38, 0.1)';
+                savedEl.style.color = '#dc2626';
+                return;
+            }
 
             if (currentMode === 'normal') {
-                const rate = parseFloat(rateInput.value) || 0;
-                const saved = price * (rate / 100);
-                const final = price - saved;
+                // 원 단위 최종 가격을 내림하고 절약액은 차액으로 계산한다.
+                const final = discountedPrice(price, rate);
+                const saved = price - final;
 
-                finalEl.innerHTML = `${formatNumber(Math.floor(final))}<span>원</span>`;
-                savedEl.innerText = `${formatNumber(Math.floor(saved))}원 아꼈어요!`;
+                finalEl.innerHTML = `${formatNumber(final)}<span>원</span>`;
+                savedEl.innerText = `${formatNumber(saved)}원 아꼈어요!`;
                 savedEl.style.background = 'rgba(0, 149, 246, 0.1)';
                 savedEl.style.color = 'var(--accent)';
             } else if (currentMode === '1plus1') {
@@ -275,7 +298,7 @@
                 savedEl.style.background = 'rgba(76, 175, 80, 0.1)';
                 savedEl.style.color = '#4caf50';
             } else if (currentMode === '2plus1') {
-                const final = (price * 2) / 3;
+                const final = Math.floor(price / 3) * 2 + Math.floor((price % 3) * 2 / 3);
                 finalEl.innerHTML = `개당 ${formatNumber(Math.floor(final))}<span>원</span>`;
                 savedEl.innerText = `실제 할인율: 약 33.3%`;
                 savedEl.style.background = 'rgba(76, 175, 80, 0.1)';
